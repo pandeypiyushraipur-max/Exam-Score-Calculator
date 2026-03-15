@@ -1,0 +1,44 @@
+#include <iostream>
+#include <iomanip>
+
+/**
+ * Score Calculator
+ * This program calculates a final score based on:
+ * (Correct * Weight) - (Incorrect * Penalty)
+ */
+
+int main() {
+    double correctCount, incorrectCount;
+    double marksPerCorrect, marksPerIncorrect;
+    double finalScore;
+
+    std::cout << "--- Competitive Exam Score Calculator ---" << std::endl;
+
+    // Input 1: Number of Correct Questions
+    std::cout << "Enter number of correct questions: ";
+    std::cin >> correctCount;
+
+    // Input 2: Number of Incorrect Questions
+    std::cout << "Enter number of incorrect questions: ";
+    std::cin >> incorrectCount;
+
+    // Input 3: Marks for One Correct Answer
+    std::cout << "Enter marks awarded per correct answer: ";
+    std::cin >> marksPerCorrect;
+
+    // Input 4: Marks for One Incorrect Answer (as a positive value)
+    std::cout << "Enter marks deducted per incorrect answer: ";
+    std::cin >> marksPerIncorrect;
+
+    // Formula: (Input 1 * Input 3) - (Input 2 * Input 4)
+    finalScore = (correctCount * marksPerCorrect) - (incorrectCount * marksPerIncorrect);
+
+    // Output results
+    std::cout << "\n----------------------------------------" << std::endl;
+    std::cout << "Total Marks from Correct: " << (correctCount * marksPerCorrect) << std::endl;
+    std::cout << "Total Penalty from Incorrect: " << (incorrectCount * marksPerIncorrect) << std::endl;
+    std::cout << "Your Final Score is: " << std::fixed << std::setprecision(2) << finalScore << std::endl;
+    std::cout << "----------------------------------------" << std::endl;
+
+    return 0;
+}
